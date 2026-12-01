@@ -42,6 +42,7 @@ import {loadChatPreferences as readPreferences} from '../utils/chatPreferences';
 import {DEFAULT_AVATAR} from '../utils/defaultAvatar';
 import {showToast} from '../utils/toast';
 import {confirmChat} from '../utils/chatConfirm';
+import {dropStatusForRows} from '../utils/peerStatus';
 import {saveChatPhoto} from '../utils/chatPhotoStore';
 import {chatPhotoReady} from '../utils/chatPhoto';
 interface ChatPublicApi {
@@ -211,6 +212,8 @@ function initChatApplication(){
                 // 转账、红包已经记进钱包了，拿掉会对不上
                 if(round.some(item=>item.dataset.payId)){showToast('这一轮有转账或红包，不能重回');return;}
                 if(!await confirmChat({title:'重回',message:round.length>1?`他这一轮的 ${round.length} 条消息会拿掉，请他重新回一次。`:'他这条消息会拿掉，请他重新回一次。',confirmText:'重回'}))return;
+                // 这一轮的状态栏也拿掉，等他重新回时再写
+                dropStatusForRows(getCurrentChatPreferenceKey(),round.map(item=>item.dataset.messageId||''));
                 messageNodes.remove(round);refreshChatBubbleGroups(messageList);refreshPinBar();
                 await requestCurrentChatAiReply();
             }

@@ -2,6 +2,8 @@ import { kv } from './kvStorage';
 import type { ChatPreferences } from '../types/chatPreferences';
 export const CHAT_PREFERENCES_KEY = 'smallphone_chat_preferences_v1';
 export const CHAT_PREFERENCES_BY_CHAT_KEY = 'smallphone_chat_preferences_by_chat_v2';
+/** 状态栏可以另外勾的几格（跟 peerStatus.ts 的 STATUS_OPTIONAL 一样）。 */
+const STATUS_FIELDS = ['draft', 'searches', 'why', 'wishes', 'secret'];
 /** 音色原本只有一个，填在「语音与生图设置」；还没自己设过音色的聊天先沿用它。 */
 function legacyVoiceName() {
   try { return String(JSON.parse(kv.getItem('smallphone_voice_image_settings_v1') || 'null')?.voice?.voice || '').trim().slice(0, 120); } catch { return ''; }
@@ -41,7 +43,9 @@ export function getChatPreferenceDefaults(): ChatPreferences {
             vibrationFeedback: false,
             pat: true,
             patSuffix: '',
-            avatars: true
+            avatars: true,
+            peerStatus: false,
+            peerStatusFields: ['draft', 'searches', 'why', 'wishes', 'secret']
         };
     }
 export function loadChatPreferences(key: string): ChatPreferences {
@@ -85,7 +89,9 @@ export function loadChatPreferences(key: string): ChatPreferences {
                 vibrationFeedback: saved.vibrationFeedback === true,
                 pat: saved.pat !== false,
                 patSuffix: String(saved.patSuffix || '').trim().slice(0, 20),
-                avatars: saved.avatars !== false
+                avatars: saved.avatars !== false,
+                peerStatus: saved.peerStatus === true,
+                peerStatusFields: Array.isArray(saved.peerStatusFields) ? saved.peerStatusFields.map(String).filter(field => STATUS_FIELDS.includes(field)) : defaults.peerStatusFields
             };
         } catch (error) {
             return defaults;

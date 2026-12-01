@@ -15,6 +15,7 @@ import {inQuietHours,personaAllowed,readMeSettings} from '../utils/meSettingsSto
 import {isBlocked,isBlockedBy,isDeleted,setBlockedBy} from '../utils/contactsStorage';
 import {peerApply} from '../utils/friendRequests';
 import {diaryAction,diaryHeard,diaryRoll} from '../utils/diaryEngine';
+import {latestStatus,saveStatus,statusFromReply,statusPrompt} from '../utils/peerStatus';
 import {memoryAction,memoryAfterReply,memoryPrompt} from '../utils/memoryEngine';
 import {meaningRecall} from '../utils/meaningRecall';
 import {aiStickers,findAiStickerByMeaning,stickerDataUrl} from '../utils/stickerStorage';
@@ -445,6 +446,8 @@ export function useChatReplyEngine(nodes:MessageNodesApi,voice:ChatVoiceApi){
         // 私聊：照意思想起以前的日记、朋友圈（设了向量模型才有）
         if (!groupInfo) { const older = await meaningRecall(requestChatKey, recent.slice(-6).map(item => String(item.content || '')).join('\n')); if (older) prompt.system += '\n' + older; }
         { const remembered = await memoryPrompt(requestChatKey, recent.map(item => String(item.content || '')).join('\n')); if (remembered) prompt.system += '\n' + remembered; }
+        // 状态栏：私聊开着才叫他顺便写一份现在的状态
+        if (!groupInfo && requestPreferences.peerStatus) prompt.system += '\n' + statusPrompt(latestStatus(requestChatKey), requestPreferences.peerStatusFields || []);
         // 单独成一条消息的：世界书条目和预设里自己写的条目。
         const injected = [...world.messages, ...prompt.messages];
         const messages:ApiMessage[] = [
@@ -711,6 +714,12 @@ export function useChatReplyEngine(nodes:MessageNodesApi,voice:ChatVoiceApi){
             }
             // 他这次说的话里有他日记的密码：你就拿到了
             if (!groupInfo) diaryHeard(requestChatKey, segments.join('\n'), 'peer');
+            // 状态栏：这一轮的状态记在最后一条消息上（重回时一起拿掉）
+            if (!groupInfo && requestPreferences.peerStatus) {
+                const status = statusFromReply(rawReply, latestStatus(requestChatKey));
+                const lastRow = [...pendingRows].reverse().find(row => row.isConnected);
+                if (status) saveStatus(requestChatKey, status, lastRow ? nodes.id(lastRow) : '');
+            }
             // 被你拒收的那几句后面一行灰字，跟你被他拒收时一样
             if (blockedByUser && segments.some(Boolean)) services.current!.notice(requestChatKey, '消息已发出，但被对方拒收了');
             if (blockNow) { setBlockedBy(requestChatKey, true); services.current!.notice(requestChatKey, `${characterName} 把你拉黑了`); }

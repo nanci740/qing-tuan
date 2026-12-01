@@ -1,5 +1,9 @@
 /** 已确认的聊天像素图标；在 24 × 24 网格内按轮廓范围居中。 */
 const icons = {
+  "heart": {
+    "path": "M2 2h6v2h2v2h2V4h2V2h6v2h2v6h-2v2h-2v2h-2v2h-2v2H8v-2H6v-2H4v-2H2v-2H0V4h2z",
+    "offset": "translate(1 2)"
+  },
   "people": {
     "path": "M5 3h6v2H5z M3 5h2v6H3z M11 5h2v6h-2z M5 11h6v2H5z M3 13h2v2H3z M1 15h2v6H1z M11 13h2v2h-2z M13 15h2v6h-2z M15 3h4v2h-4z M19 5h2v6h-2z M15 11h4v2h-4z M19 13h2v2h-2z M21 15h2v6h-2z",
     "offset": "translate(0 0)"
@@ -80,7 +84,7 @@ export function chatPixelIconPath(name: ChatPixelIconName) { return icons[name];
 export function ChatPixelIcon({name, uniformSize = false}:{name:ChatPixelIconName; uniformSize?:boolean}) {
   const icon = icons[name];
   // 设置列表按轮廓最长边统一大小；其他位置继续使用原有画布。
-  const extent = {people:22, message:22, document:20, image:20, sound:22, eye:20, trash:20, sparkle:24, location:18, book:18, mic:22, camera:20, smile:20, yuan:16, packet:18, card:20, arrowIn:10, arrowOut:10}[name];
+  const extent = {heart:22, people:22, message:22, document:20, image:20, sound:22, eye:20, trash:20, sparkle:24, location:18, book:18, mic:22, camera:20, smile:20, yuan:16, packet:18, card:20, arrowIn:10, arrowOut:10}[name];
   const canvas = uniformSize ? extent * 26 / 20 : 26;
   const edge = (24 - canvas) / 2;
   return <svg className="chat-pixel-icon" viewBox={`${edge} ${edge} ${canvas} ${canvas}`} aria-hidden="true" focusable="false" shapeRendering="crispEdges" style={{display:'block',flexShrink:0}}>

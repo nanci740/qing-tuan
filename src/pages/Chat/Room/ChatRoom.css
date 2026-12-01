@@ -1348,6 +1348,7 @@
 /* @qingtuan-order:004133 */
 
         #chatAppPage#chatAppPage #chatRoomView .chat-quick-action[data-chat-action="location"] span::after { content: '位置'; }
+        #chatAppPage#chatAppPage #chatRoomView .chat-quick-action[data-chat-action="status"] span::after { content: '状态'; }
 
 /* @qingtuan-order:004134 */
 

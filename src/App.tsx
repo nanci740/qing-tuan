@@ -1,3 +1,4 @@
+import { ChatStatusPanel } from './components/shared/ChatStatusPanel';
 import { ChatGlobalCss } from './components/shared/ChatGlobalCss';
 import {ProfileAvatarProvider} from './providers/ProfileAvatarProvider';
 import {ChatControllers} from './pages/Chat/ChatControllers';
@@ -161,7 +162,7 @@ export function App() {
       {"\n\n"}
       
       {"\n\n"}
-      <ChatReplyParser /><ChatForwardRecords /><ChatCharacterStore /><ChatConfirmation /><ChatPhotoViewer /><ChatPhotoSend /><ChatWorldPanel /><ChatLocationSend /><ChatStickerPicker /><ChatPay /><ChatMePage /><ChatContactsPage /><ChatMomentsPage /><Diary /><Memories /><ChatGroups /><ChatMyPresenceMenu /><ChatControllers />
+      <ChatReplyParser /><ChatForwardRecords /><ChatCharacterStore /><ChatConfirmation /><ChatPhotoViewer /><ChatPhotoSend /><ChatWorldPanel /><ChatStatusPanel /><ChatLocationSend /><ChatStickerPicker /><ChatPay /><ChatMePage /><ChatContactsPage /><ChatMomentsPage /><Diary /><Memories /><ChatGroups /><ChatMyPresenceMenu /><ChatControllers />
       {"\n\n\n"}
     </BootProvider></ChatSidebarProvider></WorldProvider></VoiceImageProvider></AppearanceProvider></MusicProvider></HomeTextsProvider></McpProvider></ApiProvider></ChoiceProvider></ChatPinsProvider></ChatIdentityProvider></ChatRoomToolsProvider></ChatReplyEngineProvider></ChatVoiceProvider></ChatMessagesProvider></ChatReplyTriggersProvider></ChatComposerProvider></ChatSelectionProvider></ChatMessageOperationsProvider></ChatPreferencesProvider></ChatNavigationProvider></SettingsNavigationProvider></NativeRefsProvider></ChatMemoryProvider></ProfileAvatarProvider>
   );
