@@ -739,6 +739,10 @@ export function ChatSettings() {
                 <span className="chat-setting-copy"><strong>{"拍一拍"}</strong><span>{"双击头像或名字拍一拍，双击「我」是拍自己；他也会照人设拍你，后缀他自己决定。关掉就都不拍。"}</span></span>
                 <ChatSettingCheckbox id="chatSettingPat" setting="pat" initiallyChecked={true} />
               </label>
+              <label className="chat-setting-row">
+                <span className="chat-setting-copy"><strong>{"状态栏"}</strong><span>{"他每回一轮，顺便写一份现在的状态（心情、穿着、心声、好感度……），在聊天上面那排的「状态」看。私聊才有，会多花一点 token；要多写哪几格在状态栏右上角的齿轮里勾。"}</span></span>
+                <ChatSettingCheckbox id="chatSettingPeerStatus" setting="peerStatus" />
+              </label>
               <div className="chat-setting-field-row">
                 <span className="chat-setting-field-label"><strong>{"拍他的后缀"}</strong><span>{"你拍他时接在他名字后面，例如「的脑袋」。拍自己不加。"}</span></span>
                 <ChatPatSuffix id="chatSettingPatSuffix" setting="patSuffix" placeholder="不加" />

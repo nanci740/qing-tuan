@@ -22,8 +22,10 @@ export interface ChatPreferences {
   pat: boolean; patSuffix: string;
   /** 消息旁边显示头像。 */
   avatars: boolean;
+  /** 状态栏：他每回一轮顺便写他现在的状态（私聊才有）；peerStatusFields 是另外勾选的几格。 */
+  peerStatus: boolean; peerStatusFields: string[];
 }
-export type BasicChatSetting = 'readReceipt' | 'timeDisplay' | 'typingIndicator' | 'soundFeedback' | 'vibrationFeedback' | 'pat' | 'patSuffix' | 'avatars';
+export type BasicChatSetting = 'readReceipt' | 'timeDisplay' | 'typingIndicator' | 'soundFeedback' | 'vibrationFeedback' | 'pat' | 'patSuffix' | 'avatars' | 'peerStatus' | 'peerStatusFields';
 export type ReplyChatSetting = 'segmented' | 'segmentDelay' | 'customModel' | 'contextMessages' | 'replyLength' | 'quotePolicy' | 'presetId' | 'timeAware' | 'photoInteraction';
 export type VoiceChatSetting = 'voiceTranscribe' | 'voiceDirect' | 'aiVoice' | 'voiceName' | 'aiPhoto' | 'voiceAutoText' | 'voiceAutoTranslate';
 export type MigratedChatSetting = BasicChatSetting | ReplyChatSetting | VoiceChatSetting | 'openingText' | 'fontSize' | 'wallpaperFade' | 'wallpaperBlur' | 'linkedWorldBooks' | 'worldBookLimit';

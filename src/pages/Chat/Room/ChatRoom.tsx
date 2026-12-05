@@ -98,6 +98,13 @@ export function ChatRoom() {
           </OriginalElement>
           {"\n            "}
         </OriginalElement>
+        {"\n            "}
+        <OriginalElement tag="button" attributes={[{"name":"class","value":"chat-quick-action"},{"name":"type","value":"button"},{"name":"data-chat-action","value":"status"}]}>
+          <ChatPixelIcon name="heart" />
+          <OriginalElement tag="span" attributes={[]}>
+            {"Status"}
+          </OriginalElement>
+        </OriginalElement>
         {"\n        "}
       </ChatQuickActions>
       {"\n\n        "}
